@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RedRelay | Emergency Blood Network</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="RedRelay home"><span class="brand-mark">+</span><span>RedRelay</span></a>
+    <nav>
+      <a class="active" href="#dashboard">Dashboard</a>
+      <a href="#requests">Emergency requests</a>
+      <a href="#donors">Donor network</a>
+    </nav>
+    <button class="button button-red top-action" id="openSos">＋ Create SOS</button>
+  </header>
+
+  <main class="page" id="dashboard">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">EMERGENCY BLOOD NETWORK</p>
+        <h1>Every second counts.<br><span>Every donor matters.</span></h1>
+        <p class="subhead">Connect verified blood requests with willing donors in the community.</p>
+      </div>
+      <div class="welcome-side"><span class="pulse"></span><span>Network demo is active</span><small>Sample data · Local preview</small></div>
+    </section>
+
+    <section class="stats" aria-label="Network statistics">
+      <article class="stat-card"><div class="stat-icon red">♡</div><div><p>Active emergencies</p><strong id="activeCount">0</strong></div><span class="stat-note">Needs attention</span></article>
+      <article class="stat-card"><div class="stat-icon green">✚</div><div><p>Available donors</p><strong id="donorCount">0</strong></div><span class="stat-note">Ready to respond</span></article>
+      <article class="stat-card"><div class="stat-icon blue">✓</div><div><p>Units committed</p><strong id="unitsCount">0</strong></div><span class="stat-note">Across open requests</span></article>
+      <article class="stat-card"><div class="stat-icon amber">⌁</div><div><p>Blood groups</p><strong>8</strong></div><span class="stat-note">ABO / Rh covered</span></article>
+    </section>
+
+    <section class="section-head" id="requests">
+      <div><p class="eyebrow">LIVE NETWORK</p><h2>Emergency broadcast feed</h2><p class="muted">Requests are shown with their current response progress.</p></div>
+      <button class="button button-red" id="newRequest">＋ New blood request</button>
+    </section>
+
+    <section class="toolbar">
+      <div class="filter-title"><span class="live-dot"></span> Live requests</div>
+      <label class="search-wrap"><span>⌕</span><input id="requestSearch" type="search" placeholder="Search hospital or locality"></label>
+      <select id="statusFilter" aria-label="Filter requests"><option value="all">All statuses</option><option>Open / Broadcasted</option><option>Donors Responded</option><option>Fulfilled / In Transit</option><option>Closed</option></select>
+    </section>
+    <section id="requestList" class="request-grid"></section>
+
+    <section class="two-column" id="donors">
+      <div class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">COMMUNITY</p><h2>Find compatible donors</h2></div><span class="count-pill" id="matchCount">0 matches</span></div>
+        <div class="filters">
+          <label>Patient blood group<select id="patientGroup"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+          <label>Locality<input id="localityFilter" type="text" placeholder="e.g. Medchal"></label>
+          <label>Radius<select id="radiusFilter"><option value="5">5 km</option><option value="10" selected>10 km</option><option value="25">25 km</option><option value="50">50 km</option></select></label>
+        </div>
+        <div class="donor-list" id="donorMatches"></div>
+        <p class="footnote">Compatibility shown is for red blood cell donation. Actual transfusions require hospital blood-bank testing and crossmatching.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">JOIN THE NETWORK</p><h2>Become a donor</h2></div><span class="panel-icon">＋</span></div>
+        <form id="donorForm" class="form-grid">
+          <label>Full name<input name="name" required placeholder="Your name"></label>
+          <label>Blood group<select name="group" required><option value="">Select group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+          <label>City<input name="city" required placeholder="City"></label>
+          <label>Locality<input name="locality" required placeholder="Area / locality"></label>
+          <label>Phone number<input name="phone" type="tel" pattern="[0-9+\-\s]{8,16}" required placeholder="For private relay only"></label>
+          <label>Availability<select name="available"><option value="yes">Available</option><option value="no">Currently unavailable</option></select></label>
+          <button class="button button-dark full" type="submit">Register as donor</button>
+        </form>
+        <p class="privacy-note">🔒 Your phone number is never displayed publicly. This demo stores sample data only in this browser.</p>
+      </div>
+    </section>
+
+    <section class="panel compatibility">
+      <div class="panel-heading"><div><p class="eyebrow">CLINICAL REFERENCE</p><h2>Blood group compatibility</h2></div></div>
+      <p class="muted">Red blood cell donation compatibility reference. Rows show donor groups; columns show recipient groups.</p>
+      <div class="table-scroll"><table id="compatTable"></table></div>
+    </section>
+    <footer>RedRelay <span>·</span> Frontend demonstration only. Not a substitute for a hospital blood bank or medical advice.</footer>
+  </main>
+
+  <div class="modal-backdrop" id="sosModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><p class="eyebrow">URGENT REQUEST</p><h2 id="modalTitle">Create blood SOS</h2></div><button class="icon-button" id="closeSos" aria-label="Close">×</button></div>
+      <form id="sosForm" class="form-grid">
+        <label>Patient name<input name="patient" required placeholder="Patient full name"></label>
+        <label>Hospital name<input name="hospital" required placeholder="Hospital / medical centre"></label>
+        <label>City<input name="city" required placeholder="City"></label>
+        <label>Locality<input name="locality" required placeholder="Hospital locality"></label>
+        <label>Required blood group<select name="group" required><option value="">Select group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+        <label>Units needed<input name="units" type="number" min="1" max="20" value="2" required></label>
+        <label>Needed by<input name="deadline" type="datetime-local" required></label>
+        <label>Doctor verification contact<input name="doctor" required placeholder="Doctor / hospital desk contact"></label>
+        <label class="full">Additional details<textarea name="details" rows="2" placeholder="Optional information"></textarea></label>
+        <p class="form-hint full">Please ensure the request is genuine and confirmed with the treating hospital.</p>
+        <button class="button button-red full" type="submit">Broadcast emergency request</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
